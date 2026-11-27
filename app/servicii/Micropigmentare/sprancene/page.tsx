@@ -25,7 +25,7 @@ export default function sprancene() {
                 </p>
                 <div className="mt-10 p-6 bg-white rounded-lg ">
                 <p className="text-lg text-[#002147] font-medium">
-                   <a href="https://wa.me/0769057471" className="text-[#b87333] hover:text-[#d4a574] transition-colors">Contacteaza-ma pe Whatsapp</a>
+                   <a href="https://wa.me/40769057471" className="text-[#b87333] hover:text-[#d4a574] transition-colors">Contacteaza-ma pe Whatsapp</a>
                 </p>
               </div>
             </div>

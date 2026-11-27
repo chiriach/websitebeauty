@@ -44,11 +44,15 @@ export default function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  useEffect(() => {
+  // Close all menus when the page changes. Done during render (not in an effect),
+  // as React recommends for "reset state when something changes".
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
     setIsServicesOpen(false);
     setIsMobileMenuOpen(false);
     setIsMobileServicesOpen(false);
-  }, [pathname]);
+  }
 
   // Check login state on every page change (so it updates after login / logout).
   useEffect(() => {
@@ -104,7 +108,11 @@ export default function Header() {
           onClick={() => {
             setIsMobileMenuOpen(false);
             setIsMobileServicesOpen(false);
-            isSubpage ? router.push('/') : scrollToSection('hero');
+            if (isSubpage) {
+              router.push('/');
+            } else {
+              scrollToSection('hero');
+            }
           }} 
           className={`text-2xl font-serif cursor-pointer transition-colors duration-300 ${
             isSubpage ? 'text-white' : isScrolled ? 'text-[#002147]' : 'text-white'

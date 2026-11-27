@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Border() {
   return (
@@ -8,7 +9,7 @@ export default function Border() {
           {/* Left Side - Logo and Social Media */}
           <div className="flex flex-col gap-6">
             {/* Logo */}
-            <a href="/" className="inline-block transition-transform duration-300 hover:scale-105 w-fit">
+            <Link href="/" className="inline-block transition-transform duration-300 hover:scale-105 w-fit">
               <Image
                 src="/logo.png"
                 alt="Logo"
@@ -16,7 +17,7 @@ export default function Border() {
                 height={120}
                 className="object-contain"
               />
-            </a>
+            </Link>
 
             {/* Social Media Logos */}
             <div className="flex gap-6 items-center">

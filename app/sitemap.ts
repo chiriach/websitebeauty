@@ -5,6 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     '/',
     '/despre-mine',
+    '/cursuri',
     '/cursuri/plasma-pen',
     '/servicii/consult_scalp',
     '/servicii/hyaluronpen',
