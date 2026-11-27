@@ -21,7 +21,9 @@ model Course {
   id          String       @id @default(cuid())
   slug        String       @unique // e.g. "plasma-pen" -> /cursuri/plasma-pen
   title       String
-  description String
+  summary     String? // short text (1-2 sentences) for the course card and the top of the course page
+  description String // full text, shown under "Despre curs"
+  image       String? // photo path from /public, e.g. "/curs_plasma_pen1.jpeg"
   price       Int // in bani: 150000 = 1500 lei
   published   Boolean      @default(false)
   createdAt   DateTime     @default(now())

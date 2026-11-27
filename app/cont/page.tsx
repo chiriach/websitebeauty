@@ -6,15 +6,12 @@ import { db } from "@/lib/db";
 import { logoutAction } from "@/lib/auth-actions";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { formatData } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Contul meu",
   robots: { index: false, follow: false },
 };
-
-function formatData(date: Date) {
-  return date.toLocaleDateString("ro-RO", { day: "numeric", month: "long", year: "numeric" });
-}
 
 export default async function ContPage() {
   // Only logged-in users can see this page.

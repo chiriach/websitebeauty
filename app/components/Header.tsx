@@ -278,14 +278,24 @@ export default function Header() {
             </ul>
           </li>
 
-          {['cursuri', 'contact'].map((item) => (
+          {/* CURSURI: opens the /cursuri page */}
+          <li className="relative group">
+            <Link href="/cursuri" className={`${navTextClass} group-hover:text-[#b87333]`}>
+              Cursuri
+            </Link>
+            <span className={`absolute -bottom-1 left-0 w-0 h-[1px] transition-all duration-300 group-hover:w-full ${
+              isSubpage ? 'bg-[#b87333]' : 'bg-black'
+            }`}></span>
+          </li>
+
+          {['contact'].map((item) => (
             <li key={item} className="relative group">
               <button
                 type="button"
                 onClick={() => scrollToSection(item)}
                 className={`${navTextClass} group-hover:text-[#b87333]`}
               >
-                {item === 'cursuri' ? 'Cursuri' : 'contact'}
+                contact
               </button>
 
               <span className={`absolute -bottom-1 left-0 w-0 h-[1px] transition-all duration-300 group-hover:w-full ${
@@ -419,17 +429,16 @@ export default function Header() {
               </button>
             </li>
             <li>
-              <button
-                type="button"
+              <Link
+                href="/cursuri"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   setIsMobileServicesOpen(false);
-                  scrollToSection('cursuri');
                 }}
-                className="w-full rounded-md px-3 py-2 text-left text-sm uppercase tracking-[0.2em] text-[#002147] hover:bg-[#f4eee8]"
+                className="block w-full rounded-md px-3 py-2 text-left text-sm uppercase tracking-[0.2em] text-[#002147] hover:bg-[#f4eee8]"
               >
                 Cursuri
-              </button>
+              </Link>
             </li>
             <li>
               <button
