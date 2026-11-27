@@ -2,12 +2,15 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { getSession } from 'next-auth/react';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  // null = still checking, true/false = logged in or not
+  const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null);
   const servicesMenuRef = useRef<HTMLLIElement>(null);
   const router = useRouter();
   const pathname = usePathname();
@@ -46,6 +49,24 @@ export default function Header() {
     setIsMobileMenuOpen(false);
     setIsMobileServicesOpen(false);
   }, [pathname]);
+
+  // Check login state on every page change (so it updates after login / logout).
+  useEffect(() => {
+    let cancelled = false;
+    getSession()
+      .then((session) => {
+        if (!cancelled) setIsLoggedIn(Boolean(session?.user));
+      })
+      .catch(() => {
+        if (!cancelled) setIsLoggedIn(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
+
+  const accountHref = isLoggedIn ? '/cont' : '/autentificare';
+  const accountLabel = isLoggedIn ? 'Contul meu' : 'Autentificare';
 
   const scrollToSection = (sectionId: string) => {
     // If we're not on the home page, navigate to home with the section hash
@@ -272,6 +293,18 @@ export default function Header() {
               }`}></span>
             </li>
           ))}
+
+          {/* ACCOUNT LINK (hidden until we know if the user is logged in) */}
+          {isLoggedIn !== null && (
+            <li className="relative group">
+              <Link href={accountHref} className={`${navTextClass} group-hover:text-[#b87333]`}>
+                {accountLabel}
+              </Link>
+              <span className={`absolute -bottom-1 left-0 w-0 h-[1px] transition-all duration-300 group-hover:w-full ${
+                isSubpage ? 'bg-[#b87333]' : 'bg-black'
+              }`}></span>
+            </li>
+          )}
         </ul>
       </nav>
 
@@ -411,6 +444,20 @@ export default function Header() {
                 Contact
               </button>
             </li>
+            {isLoggedIn !== null && (
+              <li className="mt-1 border-t border-gray-200 pt-1">
+                <Link
+                  href={accountHref}
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsMobileServicesOpen(false);
+                  }}
+                  className="block rounded-md px-3 py-2 text-sm uppercase tracking-[0.2em] text-[#b87333] hover:bg-[#f4eee8]"
+                >
+                  {accountLabel}
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </div>
