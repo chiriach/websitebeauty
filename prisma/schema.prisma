@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          String       @id @default(cuid())
+  email       String       @unique
+  password    String // hashed (argon2/bcrypt), never plain text
+  name        String?
+  role        String       @default("student") // "student" | "admin"
+  createdAt   DateTime     @default(now())
+  enrollments Enrollment[]
+}
+
+model Course {
+  id          String       @id @default(cuid())
+  slug        String       @unique // e.g. "plasma-pen" -> /cursuri/plasma-pen
+  title       String
+  description String
+  price       Int // in bani: 150000 = 1500 lei
+  published   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  lessons     Lesson[]
+  enrollments Enrollment[]
+}
+
+model Lesson {
+  id           String  @id @default(cuid())
+  courseId     String
+  course       Course  @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title        String
+  position     Int // order inside the course: 1, 2, 3...
+  bunnyVideoId String? // empty until the video is uploaded to Bunny
+
+  @@index([courseId])
+}
+
+model Enrollment {
+  userId    String
+  courseId  String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@id([userId, courseId])
+}
